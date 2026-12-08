@@ -3,8 +3,10 @@ requires = ['setuptools>=61']
 build-backend = 'setuptools.build_meta'
 [project]
 name = 'ghostbyte'
-version = '0.1.0'
+version = '0.2.0'
 requires-python = '>=3.11'
-description = 'Defensive cybersecurity toolkit'
+description = 'Experimental defensive cybersecurity toolkit'
 [project.scripts]
 ghostbyte = 'ghostbyte.cli:main'
+[tool.setuptools.packages.find]
+include = ['ghostbyte*']
