@@ -1,14 +1,14 @@
 """Local-only authenticated API for bounded, non-file utilities."""
 import json
-import secrets
 import os
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from hmac import compare_digest
 from .engine import Engine
 
 ALLOWED = frozenset({"ghostcrypt","ghostrecon","ghostphish","ghostintel","ghostaudit"})
 def handler(token):
     class Handler(BaseHTTPRequestHandler):
+        timeout = 5
         def log_message(self,*args): pass
         def reply(self,status,data):
             body=json.dumps(data).encode()
@@ -37,7 +37,7 @@ def handler(token):
 def main():
     token=os.environ.get("GHOSTBYTE_API_TOKEN","")
     if len(token)<32: raise SystemExit("Set GHOSTBYTE_API_TOKEN to a random token of at least 32 characters")
-    server=ThreadingHTTPServer(("127.0.0.1",8765),handler(token))
+    server=HTTPServer(("127.0.0.1",8765),handler(token))
     print("Local API listening on 127.0.0.1:8765")
     try: server.serve_forever()
     except KeyboardInterrupt: pass
