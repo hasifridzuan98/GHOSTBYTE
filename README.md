@@ -1,6 +1,6 @@
 # GHOSTBYTE — Beyond the Visible
 
-Early defensive CLI prototype, MIT licensed. Python 3.11+, no runtime dependencies.
+Experimental v0.2.0 defensive toolkit, MIT licensed. Python 3.11+, no runtime dependencies.
 
 ## Run
 
@@ -52,3 +52,7 @@ Set `GHOSTBYTE_API_TOKEN` to a randomly generated secret of at least 32 characte
 Use `--format json` for JSON output. Exports are plaintext and may contain sensitive data.
 
 See [release checklist](docs/release-checklist.md). This is not a production-ready release.
+
+## Version 0.2.0 preview
+
+See [CHANGELOG.md](CHANGELOG.md). Install the public source with `pip install git+https://github.com/hasifridzuan98/GHOSTBYTE.git`. This preview is not a stable release.
