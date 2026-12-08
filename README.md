@@ -2,9 +2,96 @@
 
 Experimental v0.2.0 defensive toolkit, MIT licensed. Python 3.11+, no runtime dependencies.
 
-## Run
+## Installation
 
-`python -m ghostbyte modules` or install with `pip install -e .`.
+### Requirements
+
+- Python 3.11 or newer
+- Git
+- pip and Python virtual environment support
+- Tkinter (optional, for the desktop GUI)
+
+### Linux (Kali Linux, Ubuntu, Debian)
+
+Install prerequisites:
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-pip python3-venv
+```
+
+Check that Python is version 3.11 or newer:
+
+```bash
+python3 --version
+```
+
+Clone and install GHOSTBYTE:
+
+```bash
+git clone https://github.com/hasifridzuan98/GHOSTBYTE.git
+cd GHOSTBYTE
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+ghostbyte --help
+```
+
+### macOS
+
+Install Git and Python 3.11+ first (for example from python.org), then use the clone and install commands above, without the apt commands.
+
+### Windows (PowerShell)
+
+Install Git and Python 3.11+ first.
+
+```powershell
+git clone https://github.com/hasifridzuan98/GHOSTBYTE.git
+cd GHOSTBYTE
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\ghostbyte.exe --help
+.\.venv\Scripts\ghostbyte.exe
+```
+
+### Alternative: install directly from GitHub
+
+Inside an activated Python virtual environment with Git installed:
+
+```bash
+python -m pip install git+https://github.com/hasifridzuan98/GHOSTBYTE.git
+```
+
+### Launch GHOSTBYTE
+
+```bash
+ghostbyte
+ghostbyte modules
+ghostbyte ghostaudit
+```
+
+For the optional GUI on Kali/Ubuntu/Debian, install Tkinter using `sudo apt install python3-tk`, then run:
+
+```bash
+python -m ghostbyte.dashboard
+```
+
+On Windows without virtual environment activation, use `.\.venv\Scripts\python.exe -m ghostbyte.dashboard` instead.
+
+### Update
+
+For a cloned repository, activate its virtual environment (or use its Python executable directly on Windows):
+
+```bash
+git pull origin main
+python -m pip install -e .
+```
+
+For a direct GitHub installation, use `python -m pip install --upgrade git+https://github.com/hasifridzuan98/GHOSTBYTE.git`.
+
+GHOSTBYTE is an experimental preview; platform compatibility has not been fully verified.
+
+## Available modules
 
 | Module | Current capability |
 |---|---|
