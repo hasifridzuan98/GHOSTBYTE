@@ -25,7 +25,7 @@ Example: `python -m ghostbyte ghostcrypt hello`.
 
 Tests: `python -m unittest discover -s tests -v`.
 
-Use only on systems and data you are authorized to assess. Results are not proof of security. REST API, live monitoring and external reputation feeds are not implemented. Do not commit sensitive inputs or reports.
+Use only on systems and data you are authorized to assess. Results are not proof of security. A local experimental REST API is available. Live monitoring and external reputation feeds are not implemented. Do not commit sensitive inputs or reports.
 
 ## Interactive menu and local desktop UI
 
@@ -40,3 +40,15 @@ Run `ghostbyte` for the menu. Run `python -m ghostbyte.dashboard` for the experi
 Reports are plaintext local data; do not store sensitive findings or commit databases. Password assessments cannot be saved through the CLI.
 
 See [architecture](docs/architecture.md) and [security policy](SECURITY.md).
+
+## Local API
+
+Set `GHOSTBYTE_API_TOKEN` to a randomly generated secret of at least 32 characters in your environment, then run `python -m ghostbyte.api`. The API listens on loopback port 8765 only. POST JSON with `module` and `value` to `/assess` using a Bearer token. Only non-file, non-password utilities are allowed. Do not expose this experimental service to a network.
+
+## Export reports
+
+`python -m ghostbyte.export reports.db report.html`
+
+Use `--format json` for JSON output. Exports are plaintext and may contain sensitive data.
+
+See [release checklist](docs/release-checklist.md). This is not a production-ready release.
