@@ -25,4 +25,18 @@ Example: `python -m ghostbyte ghostcrypt hello`.
 
 Tests: `python -m unittest discover -s tests -v`.
 
-Use only on systems and data you are authorized to assess. Results are not proof of security. GUI, API, database, live monitoring and external reputation feeds are not implemented. Do not commit sensitive inputs or reports.
+Use only on systems and data you are authorized to assess. Results are not proof of security. REST API, live monitoring and external reputation feeds are not implemented. Do not commit sensitive inputs or reports.
+
+## Interactive menu and local desktop UI
+
+Run `ghostbyte` for the menu. Run `python -m ghostbyte.dashboard` for the experimental Tkinter UI (requires Tk support, e.g. python3-tk on Debian). Password auditing is terminal-only.
+
+## Optional report history
+
+`ghostbyte ghostcrypt hello --save reports.db`
+
+`ghostbyte history reports.db`
+
+Reports are plaintext local data; do not store sensitive findings or commit databases. Password assessments cannot be saved through the CLI.
+
+See [architecture](docs/architecture.md) and [security policy](SECURITY.md).
